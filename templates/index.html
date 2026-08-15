@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<link rel="stylesheet" href="/static/css/style.css">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>计算工具</title>
+    <style>
+        /* 简单美化，可按需调整 */
+        body { font-family: Arial, sans-serif; max-width: 600px; margin: 50px auto; padding: 20px; }
+        .section { border: 1px solid #ddd; padding: 15px; margin-bottom: 20px; border-radius: 8px; }
+        .field { margin-bottom: 10px; }
+        label { display: inline-block; width: 150px; }
+        input, select { width: 250px; padding: 5px; }
+        .output { font-size: 18px; margin: 8px 0; }
+        .output span { font-weight: bold; color: #28a745; }
+        .error { color: red; }
+    </style>
+</head>
+<body>
+    <h1>计算工具</h1>
+
+    <!-- 输入区 -->
+    <div class="box-input">
+        <h2>输入区</h2>
+        <div class="field">
+            <label>商品名称：</label>
+            <input type="text" id="product" list="products">
+            <datalist id="products">
+                <option value="电脑">
+                <option value="鼠标">
+                <option value="键盘">
+            </datalist>
+        </div>
+        <div class="field">
+            <label>购买数量：</label>
+            <input type="number" id="quantity" value="1" min="1">
+        </div>
+        <div class="field">
+            <label>会员等级：</label>
+            <select id="member_level">
+                <option value="普通">普通</option>
+                <option value="VIP">VIP</option>
+                <option value="钻石">钻石</option>
+            </select>
+        </div>
+        <!-- 如有更多输入字段，在此处按相同结构添加 -->
+        <button onclick="calculate()">计算</button>
+    </div>
+
+    <!-- 输出区 -->
+    <div class="box-output">
+        <h2>输出区</h2>
+        <div class="output">单价：<span id="unit_price">—</span></div>
+        <div class="output">折扣率：<span id="discount">—</span></div>
+        <div class="output">应付金额：<span id="total">—</span></div>
+        <!-- 如有更多输出字段，在此处添加 -->
+        <div id="errorMsg" class="error"></div>
+    </div>
+
+    <script>
+        async function calculate() {
+            // 1. 收集输入
+            const inputData = {
+                product: document.getElementById('product').value,
+                quantity: document.getElementById('quantity').value,
+                member_level: document.getElementById('member_level').value,
+                // 如有更多字段，在此添加
+            };
+
+            try {
+                // 2. 发送请求
+                const response = await fetch('/calculate', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(inputData)
+                });
+                const result = await response.json();
+
+                // 3. 处理响应
+                if (result.success) {
+                    const data = result.data;
+                    // 更新输出字段（ID 需与后端返回的键名对应）
+                    document.getElementById('unit_price').textContent = data.unit_price;
+                    document.getElementById('discount').textContent = data.discount;
+                    document.getElementById('total').textContent = data.total.toFixed(2);
+                    document.getElementById('errorMsg').textContent = '';
+                } else {
+                    document.getElementById('errorMsg').textContent = '错误：' + result.error;
+                }
+            } catch (err) {
+                document.getElementById('errorMsg').textContent = '请求失败：' + err.message;
+            }
+        }
+    </script>
+<!-- 两大主圆形 -->
+<div class="bg-circle" style="width:40vw;height:40vw;left:-15vw;top:-15vw;"></div>
+<div class="bg-circle" style="width:60vw;height:60vw;right:-25vw;top:10vw;animation-delay:2s;"></div>
+
+<!-- 零散小圆、方块装饰 -->
+<div class="circle-deco" style="width:90px;height:90px;left:30px;top:62%;animation-delay:1.2s;"></div>
+<div class="circle-deco" style="width:80px;height:80px;right:35px;top:75%;animation-delay:3.8s;"></div>
+
+<div class="square-deco" style="width:100px;height:100px;right:40px;top:18%;animation-delay:0.7s;"></div>
+<div class="square-deco" style="width:75px;height:75px;left:25px;top:45%;animation-delay:3s;"></div></body>
+</html>

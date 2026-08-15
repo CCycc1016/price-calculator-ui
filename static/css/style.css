@@ -1,0 +1,72 @@
+body {
+    background-color: #e6f4ff;
+    background-image: radial-gradient(circle, black 1px, transparent 1px);
+    background-size: 20px 20px;
+    background-attachment: fixed;
+    font-family: Arial, sans-serif;
+    margin: 0;
+    padding: 40px 20px;
+    position: relative;
+    overflow: hidden;
+}
+
+/* 输入区、输出区底色：浅薰衣草淡紫 #f7f3fe */
+.box-input, .box-output{
+    background-color: #f7f3fe;
+    border-radius: 12px;
+    padding:16px;
+    margin:12px 0;
+}
+
+input, select {
+    width: 100%;
+    padding: 8px;
+    margin: 6px 0;
+    border-radius: 6px;
+    border: 1px solid #d1c6e8;
+    box-sizing: border-box;
+    background-color: #ede6f8;
+}
+
+button {
+    padding: 9px 18px;
+    background-color: #9b89cc;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+}
+button:hover {
+    background-color: #7360a8;
+}
+
+/* 大圆形装饰样式 */
+.bg-circle{
+    position: fixed;
+    border-radius: 50%;
+    background: rgba(216, 200, 240, 0.26);
+    z-index: -1;
+    animation: float 7s ease-in-out infinite;
+}
+/* 小型圆形装饰 */
+.circle-deco{
+    position: fixed;
+    border-radius: 50%;
+    background: rgba(216, 200, 240, 0.32);
+    z-index: -1;
+    animation: float 6s ease-in-out infinite;
+}
+/* 小型圆角方块装饰 */
+.square-deco{
+    position: fixed;
+    border-radius: 12px;
+    background: rgba(200, 225, 245, 0.28);
+    z-index: -1;
+    animation: float 7s ease-in-out infinite;
+}
+
+/* 浮动幅度加大 */
+@keyframes float {
+    0%,100% {transform: translateY(0px);}
+    50% {transform: translateY(-90px);}
+}
